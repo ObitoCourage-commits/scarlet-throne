@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-us">
   <head>
-    <base href="https://cdn.jsdelivr.net/gh/web-ports/20-minutes@main/">
+    <base href="https://cdn.jsdelivr.net/gh/ObitoCourage-commits/scarlet-throne@HEAD/20-minutes/">
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | 20 Minutes Till Dawn</title>
@@ -69,7 +69,7 @@ var loadingText = document.querySelector("#loading-text");
         loadedBytes += value.length;
         chunks.push(value);
         let mbDone = (loadedBytes / (1024 * 1024)).toFixed(2);
-        let mbTotal = '48.02';
+        let mbTotal = '54.98';
         loadingText.textContent = `LOADING... ${mbDone} MB / ${mbTotal} MB`;
       }
       let fullBuffer = new Uint8Array(received);
@@ -107,7 +107,10 @@ var loadingText = document.querySelector("#loading-text");
     (async () => {
       const [dataUrl, wasmUrl] = await Promise.all([
         mergeFiles(getParts("Build/20minutes.data", 1, 2), "20minutes.data"),
-        mergeFiles(getParts("Build/20minutes.wasm", 1, 2), "20minutes.wasm"),
+        mergeFiles([
+          "https://cdn.jsdelivr.net/gh/ObitoCourage-commits/assets@main/20-minutes-assets/20minutes.wasm.part1",
+          "https://cdn.jsdelivr.net/gh/ObitoCourage-commits/assets@main/20-minutes-assets/20minutes.wasm.part2"
+        ], "20minutes.wasm"),
       ]);
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");
