@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOOM Web Clone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loading">
+    <h1>DOOM Web Clone</h1>
+    <p>Click to start</p>
+    <div class="loading-bar"><div></div></div>
+</div>
+<div id="game-wrapper">
+    <canvas id="game"></canvas>
+    <canvas id="hud"></canvas>
+</div>
+<div id="death-screen">
+    <h1>YOU DIED</h1>
+    <p class="blink">Press R to restart</p>
+</div>
+<div id="win-screen">
+    <h1>MISSION COMPLETE</h1>
+    <p>You defeated all enemies!</p>
+    <p class="blink">Press R to restart</p>
+</div>
+<div id="controls-info">
+    <p>WASD: Move | Mouse: Look | Click: Shoot | 1-4: Weapons</p>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
